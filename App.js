@@ -1,20 +1,22 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { Button } from './src/components/Button'
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <View >
       <StatusBar style="auto" />
-    </View>
+
+      <View>
+        <Text>Bem-Vindo ao Campo360!</Text>
+        <Text>Seu sitema completo de gestão rural</Text>
+
+        <Button variant='primary'></Button>
+      </View>
+
+      <View>
+        <Text>© 2025 Campo360 - Desenvolvido para pequenos produtores</Text>
+      </View>
+    </View >
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
