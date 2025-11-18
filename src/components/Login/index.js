@@ -15,10 +15,11 @@ export function Login() {
                     style={styles.logo}
                     resizeMode="contain"
                 />
-                <Text style={styles.title}>Campo360</Text>
-                <Text style={styles.subTitle}>Bem vindo ao Campo360! Seu sitema completo de gestão rural</Text>
-
+                <Text style={styles.subTitle}>Bem vindo ao Campo360!</Text>
+                <Text style={styles.subTitle}>Seu sitema completo de gestão rural.</Text>
+                
                 <Button variant='primary' text="Login"></Button>
+                <Button variant='primary' text="Registrar"></Button>
             </View>
 
             <View style={styles.footer}>

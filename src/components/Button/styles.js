@@ -9,6 +9,9 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         minWidth: 120,
+        marginBottom: 1,
+        marginTop: 15,
+        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)'
     },
     buttonPrimary: {
         backgroundColor: colors.primary.main,

@@ -12,26 +12,22 @@ export const styles = StyleSheet.create({
         marginBottom: 32
     },
     logo: {
-        width: 120,
-        height: 120,
+        flex: 1,
+        width: 340,
+        height: 200,
         marginBottom: 20,
         alignItems: 'center',
         justifyContent: 'center'
     },
-    title: {
-        fontSize: 65,
-        fontWeight: 'bold',
-        color: colors.primary.dark,
-        marginBottom: 8
-    },
     subTitle: {
-        alignItems: 'center',
         color: colors.neutral.textDark,
-        fontSize: 15
+        fontSize: 15,
+        margin: 'auto',
     },
     footer: {
         marginTop: 'auto',
-        paddingVertical: 16,
+        marginTop: 265,
+        paddingVertical: 10,
         borderTopWidth: 1,
         borderTopColor: colors.neutral.border,
     },
@@ -39,5 +35,11 @@ export const styles = StyleSheet.create({
         fontSize: 12,
         color: colors.contrast.medium,
         textAlign: 'center',
-    }
+    },
+    // title: {
+    //     fontSize: 65,
+    //     fontWeight: 'bold',
+    //     color: colors.primary.dark,
+    //     marginBottom: 8
+    // },
 })
