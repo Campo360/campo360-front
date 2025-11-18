@@ -1,20 +1,31 @@
-import { KeyboardAvoidingView } from 'react-native';
-import { ScrollView } from 'react-native';
-import { Login } from './src/components/Login';
-import { styles } from './App.styles';
-import { Platform } from 'react-native';
+// App.js
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { Authentication } from './src/components/Authentication';
+import { Home } from './src/components/Home';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <KeyboardAvoidingView
-      style={
-        styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
-      <ScrollView style={styles.ScrollView}>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName='Authentication'>
 
-        <Login></Login>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        <Stack.Screen
+          name='Authentication'
+          component={Authentication}
+          options={{ headerShown: false }}
+        />
+
+        <Stack.Screen
+          name='Home'
+          component={Home}
+          options={{ headerShown: false }}
+        />
+
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
