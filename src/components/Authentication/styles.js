@@ -6,9 +6,6 @@ export const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: colors.secondary.background,
     },
-    header: {
-        marginBottom: 32
-    },
     contentContainer: {
         flex: 1,
         backgroundColor: colors.secondary.background,
@@ -19,7 +16,7 @@ export const styles = StyleSheet.create({
         paddingBottom: 10,
     },
     header: {
-        marginBottom: 32,
+        marginBottom: 32
     },
     logo: {
         width: 250,
@@ -36,8 +33,8 @@ export const styles = StyleSheet.create({
     footer: {
         width: '90%',
         alignSelf: 'center',
-        paddingBottom: 50,
-        paddingVertical: 12,
+        paddingBottom: 20,
+        paddingVertical: 10,
         borderTopWidth: 1,
         borderTopColor: colors.neutral.border,
         backgroundColor: colors.secondary.background,
@@ -56,5 +53,20 @@ export const styles = StyleSheet.create({
         marginBottom: 12,
         borderWidth: 1,
         borderColor: '#DDD',
+    },
+    pickerContainer: {
+        width: '100%',
+        height: 50,
+        backgroundColor: '#FFF',
+        borderRadius: 8,
+        paddingHorizontal: 12,
+        marginBottom: 12,
+        borderWidth: 1,
+        borderColor: '#D0D0D0',
+        justifyContent: 'center',
+    },
+    picker: {
+        fontSize: 15,
+        color: '#333',
     },
 })

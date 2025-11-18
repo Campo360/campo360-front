@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     footer: {
         width: '90%',
         alignSelf: 'center',
-        paddingBottom: 50,
+        paddingBottom: 20,
         paddingVertical: 12,
         borderTopWidth: 1,
         borderTopColor: colors.neutral.border,

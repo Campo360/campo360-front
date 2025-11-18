@@ -11,6 +11,7 @@ import {
     TouchableOpacity,
     Alert
 } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import { useNavigation } from '@react-navigation/native';
 
 import { Button } from '../Button';
@@ -25,25 +26,55 @@ export function Authentication() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const [tipo, setTipo] = useState(null);
 
     async function handleAuth() {
         if (isRegistering) {
+
+            if (!name.trim()) {
+                Alert.alert("Atenção", "Digite seu nome completo.");
+                return;
+            }
+
+            if (!email.trim()) {
+                Alert.alert("Atenção", "Digite um e-mail válido.");
+                return;
+            }
+
+            if (tipo === null) {
+                Alert.alert("Atenção", "Selecione o seu tipo de perfil.");
+                return;
+            }
+
+            if (!password.trim()) {
+                Alert.alert("Atenção", "Digite uma senha.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                Alert.alert("Atenção", "As senhas devem ser iguais.");
+                return;
+            }
+
             Alert.alert("Sucesso", "Cadastro realizado (Simulação)");
             setIsRegistering(false);
-        } else {
-            navigation.replace('Home');
+            return;
         }
+
+        // LOGIN
+        navigation.replace("Home");
     }
 
     return (
         <KeyboardAvoidingView
             style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            enabled={Platform.OS === 'ios'}
         >
 
             <View style={styles.contentContainer}>
                 <ScrollView
-                    contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+                    contentContainerStyle={{ paddingBottom: 24 }}
                     showsVerticalScrollIndicator={false}
                 >
                     <View style={styles.content}>
@@ -80,6 +111,21 @@ export function Authentication() {
                                 autoCapitalize="none"
                             />
 
+                            {isRegistering && (
+                                <View style={styles.pickerContainer}>
+                                    <Picker
+                                        selectedValue={tipo}
+                                        onValueChange={(value) => setTipo(value)}
+                                        style={styles.picker}
+                                    >
+                                        <Picker.Item label="Você é..." value={null} />
+                                        <Picker.Item label="Agricultor" value={0} />
+                                        <Picker.Item label="Pecuário" value={1} />
+                                        <Picker.Item label="Sou os dois" value={2} />
+                                    </Picker>
+                                </View>
+                            )}
+
                             <TextInput
                                 placeholder="Sua senha"
                                 style={styles.input}
@@ -87,6 +133,7 @@ export function Authentication() {
                                 onChangeText={setPassword}
                                 secureTextEntry={true}
                             />
+
 
                             {isRegistering && (
                                 <TextInput
