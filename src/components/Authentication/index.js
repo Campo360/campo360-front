@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
     KeyboardAvoidingView,
@@ -18,8 +18,13 @@ import { Button } from '../Button';
 import { styles } from './styles';
 import logo from '../../../assets/Logo.png';
 
+import api from '../../services/api';
+import { AuthContext } from '../../context/AuthContext/AuthContext';
+
 export function Authentication() {
     const navigation = useNavigation();
+    const { login } = useContext(AuthContext);
+
     const [isRegistering, setIsRegistering] = useState(false);
 
     const [name, setName] = useState('');
@@ -61,8 +66,29 @@ export function Authentication() {
             return;
         }
 
-        // LOGIN
-        navigation.replace("Home");
+        try {
+            if (!email.trim() || !password.trim()) {
+                Alert.alert("Atenção", "Preencha e-mail e senha.");
+                return;
+            }
+
+            const response = await api.post("/login", {
+                email,
+                password
+            });
+
+            const token = response.data.token;
+
+            await login(token);
+
+            navigation.replace("Home");
+
+        } catch (error) {
+            Alert.alert(
+                "Erro ao entrar",
+                error.response?.data?.message || "Falha no login."
+            );
+        }
     }
 
     return (
@@ -133,7 +159,6 @@ export function Authentication() {
                                 onChangeText={setPassword}
                                 secureTextEntry={true}
                             />
-
 
                             {isRegistering && (
                                 <TextInput
