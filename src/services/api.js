@@ -1,8 +1,10 @@
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
+
 const api = axios.create({
-  baseURL: "https://campo360-backend-production.up.railway.app",
+  baseURL: apiBaseUrl,
 });
 
 api.interceptors.request.use(async (config) => {

@@ -23,45 +23,60 @@ import { AuthContext } from '../../context/AuthContext/AuthContext';
 
 export function Authentication() {
     const navigation = useNavigation();
-    const { login } = useContext(AuthContext);
+    const { login, register } = useContext(AuthContext);
 
     const [isRegistering, setIsRegistering] = useState(false);
 
-    const [name, setName] = useState('');
+    const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [tipo, setTipo] = useState(null);
+    const [profileType, setProfileType] = useState(null);
 
     async function handleAuth() {
         if (isRegistering) {
+            try {
 
-            if (!name.trim()) {
-                Alert.alert("Atenção", "Digite seu nome completo.");
-                return;
+                if (!fullName.trim()) {
+                    Alert.alert("Atenção", "Digite seu nome completo.");
+                    return;
+                }
+
+                if (!email.trim()) {
+                    Alert.alert("Atenção", "Digite um e-mail válido.");
+                    return;
+                }
+
+                if (profileType === null) {
+                    Alert.alert("Atenção", "Selecione o seu tipo de perfil.");
+                    return;
+                }
+
+                if (!password.trim()) {
+                    Alert.alert("Atenção", "Digite uma senha.");
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    Alert.alert("Atenção", "As senhas devem ser iguais.");
+                    return;
+                }
+
+                await register({
+                    full_name: fullName,
+                    email,
+                    password,
+                    profile_type: profileType,
+                });
+
+                Alert.alert("Sucesso", "Usuário criado com sucesso! Faça login para continuar.");
+            } catch (error) {
+                Alert.alert(
+                    "Erro ao criar usuário",
+                    error.response?.data?.message || "Falha no registro."
+                );
             }
 
-            if (!email.trim()) {
-                Alert.alert("Atenção", "Digite um e-mail válido.");
-                return;
-            }
-
-            if (tipo === null) {
-                Alert.alert("Atenção", "Selecione o seu tipo de perfil.");
-                return;
-            }
-
-            if (!password.trim()) {
-                Alert.alert("Atenção", "Digite uma senha.");
-                return;
-            }
-
-            if (password !== confirmPassword) {
-                Alert.alert("Atenção", "As senhas devem ser iguais.");
-                return;
-            }
-
-            Alert.alert("Sucesso", "Cadastro realizado (Simulação)");
             setIsRegistering(false);
             return;
         }
@@ -123,8 +138,8 @@ export function Authentication() {
                                 <TextInput
                                     placeholder="Nome completo"
                                     style={styles.input}
-                                    value={name}
-                                    onChangeText={setName}
+                                    value={fullName}
+                                    onChangeText={setFullName}
                                 />
                             )}
 
@@ -140,8 +155,8 @@ export function Authentication() {
                             {isRegistering && (
                                 <View style={styles.pickerContainer}>
                                     <Picker
-                                        selectedValue={tipo}
-                                        onValueChange={(value) => setTipo(value)}
+                                        selectedValue={profileType}
+                                        onValueChange={(value) => setProfileType(value)}
                                         style={styles.picker}
                                     >
                                         <Picker.Item label="Você é..." value={null} />

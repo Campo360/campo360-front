@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import api from '../../services/api';
 
 export const AuthContext = createContext();
 
@@ -28,8 +29,17 @@ export function AuthProvider({ children }) {
     await AsyncStorage.removeItem("@token");
   }
 
+  async function register({ full_name, email, password, profile_type }) {
+    await api.post("/users", {
+      full_name,
+      email,
+      password,
+      profile_type,
+    });
+  }
+
   return (
-    <AuthContext.Provider value={{ token, login, logout, loading }}>
+    <AuthContext.Provider value={{ token, login, logout, register, loading }}>
       {children}
     </AuthContext.Provider>
   );
