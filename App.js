@@ -4,7 +4,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { Authentication } from './src/components/Authentication';
-import { Home } from './src/components/Home';
 import { AuthProvider } from './src/context/AuthContext/AuthContext';
 import { RootTabs } from './src/components/Tab';
 
