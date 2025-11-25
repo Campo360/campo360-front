@@ -93,11 +93,11 @@ export function Authentication() {
             });
 
             const token = response.data.token;
+            const user = response.data.user
 
-            await login(token);
+            await login(token, user);
 
             navigation.replace("Home");
-
         } catch (error) {
             Alert.alert(
                 "Erro ao entrar",
@@ -123,6 +123,11 @@ export function Authentication() {
 
                         <View style={styles.header}>
                             <Image source={logo} style={styles.logo} resizeMode="contain" />
+                            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+                                <Text style={{ color: 'blue', textAlign: 'center', marginTop: 10 }}>
+                                    Ir para Login
+                                </Text>
+                            </TouchableOpacity>
 
                             <Text style={styles.subTitle}>
                                 {isRegistering ? "Crie sua conta" : "Bem vindo ao Campo360!"}

@@ -8,9 +8,8 @@ import {
     Image,
     TouchableOpacity
 } from 'react-native';
-import { styles } from './styles'
+import { styles } from './styles';
 import logo from '../../../assets/Logo.png';
-
 import { useNavigation } from '@react-navigation/native';
 
 export function Home() {
@@ -46,9 +45,6 @@ export function Home() {
                         </View>
                     </View >
                 </ScrollView>
-                <View style={styles.footer}>
-                    <Text style={styles.footerText}>© 2025 Campo360 - Pequenos produtores</Text>
-                </View>
             </View>
         </KeyboardAvoidingView >
     );

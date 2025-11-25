@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Authentication } from './src/components/Authentication';
 import { Home } from './src/components/Home';
 import { AuthProvider } from './src/context/AuthContext/AuthContext';
+import { RootTabs } from './src/components/Tab';
 
 const Stack = createNativeStackNavigator();
 
@@ -23,10 +24,9 @@ export default function App() {
 
           <Stack.Screen
             name='Home'
-            component={Home}
+            component={RootTabs}
             options={{ headerShown: false }}
           />
-
         </Stack.Navigator>
       </NavigationContainer>
     </AuthProvider>

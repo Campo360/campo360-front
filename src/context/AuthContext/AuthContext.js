@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     async function loadToken() {
-      const saved = await AsyncStorage.getItem("@token");
+      const saved = await AsyncStorage.getItem("@auth");
       if (saved) {
         setToken(JSON.parse(saved));
       }
@@ -19,14 +19,15 @@ export function AuthProvider({ children }) {
     loadToken();
   }, []);
 
-  async function login(tokenRecebido) {
-    setToken(tokenRecebido);
-    await AsyncStorage.setItem("@token", JSON.stringify(tokenRecebido));
+  async function login(token, user) {
+    const fullData = { token, user }
+    setToken(fullData);
+    await AsyncStorage.setItem("@auth", JSON.stringify(fullData));
   }
 
   async function logout() {
     setToken(null);
-    await AsyncStorage.removeItem("@token");
+    await AsyncStorage.removeItem("@auth");
   }
 
   async function register({ full_name, email, password, profile_type }) {
