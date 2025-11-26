@@ -5,14 +5,14 @@ import api from '../../services/api';
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(null);
+  const [auth, setAuth] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadToken() {
       const saved = await AsyncStorage.getItem("@auth");
       if (saved) {
-        setToken(JSON.parse(saved));
+        setAuth(JSON.parse(saved));
       }
       setLoading(false);
     }
@@ -21,12 +21,12 @@ export function AuthProvider({ children }) {
 
   async function login(token, user) {
     const fullData = { token, user }
-    setToken(fullData);
+    setAuth(fullData);
     await AsyncStorage.setItem("@auth", JSON.stringify(fullData));
   }
 
   async function logout() {
-    setToken(null);
+    setAuth(null);
     await AsyncStorage.removeItem("@auth");
   }
 
@@ -40,7 +40,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ token, login, logout, register, loading }}>
+    <AuthContext.Provider value={{ auth, login, logout, register, loading }}>
       {children}
     </AuthContext.Provider>
   );
