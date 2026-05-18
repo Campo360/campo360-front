@@ -1,0 +1,42 @@
+export interface Culture {
+  id: number;
+  cultureName: string;
+  area: number;
+  plantingDate: string;
+  harvestDays: number;
+  status: string;
+}
+
+export interface DashboardSummary {
+  cultures: {
+    active: number;
+    nextHarvests: Culture[];
+  };
+  animals: {
+    active: number;
+    readyForSlaughter: number;
+    nearSlaughter: number;
+  };
+  eggs: {
+    today: number;
+    averageLast7Days: number;
+  };
+  machines: {
+    active: number;
+    maintenance: number;
+  };
+}
+
+export interface SummaryCardProps {
+  icon: string;
+  badge: string;
+  badgeType: 'green' | 'neutral';
+  value: string;
+  label: string;
+}
+
+export interface ActivityCardProps {
+  title: string;
+  subtitle: string;
+  timeLabel: string;
+}
