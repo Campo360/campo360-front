@@ -14,7 +14,6 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useForm, Controller, Resolver } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-
 import { ScreenHeader } from '../global/ScreenHeader';
 import { InputField } from '../global/InputField';
 import { PasswordInput } from '../global/PasswordInput';

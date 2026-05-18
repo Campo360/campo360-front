@@ -23,7 +23,7 @@ import { RootTabs } from './src/components/Tab';
 import type { RootStackParamList } from './src/components/Tab/types';
 
 const linking: LinkingOptions<RootStackParamList> = {
-  prefixes: [process.env.EXPO_PUBLIC_APP_URL ?? 'http://localhost:8081', 'campo360://'],
+  prefixes: [process.env.EXPO_PUBLIC_APP_URL, 'campo360://'],
   config: {
     screens: {
       ResetPassword: {
