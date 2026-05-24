@@ -3,10 +3,16 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import HomeIcon from '../../../assets/icons/nav-home.svg';
+import AgriculturaIcon from '../../../assets/icons/nav-agricultura.svg';
+import PecuariaIcon from '../../../assets/icons/nav-pecuaria.svg';
+import MaquinariosIcon from '../../../assets/icons/nav-maquinarios.svg';
+import PerfilIcon from '../../../assets/icons/nav-perfil.svg';
+
 import { PainelGeral } from '../PainelGeral';
+import { Agricultura } from '../Agricultura';
 import { Home } from '../Home';
 import { AuthContext } from '../../context/AuthContext/AuthContext';
 import { styles } from './styles';
@@ -22,7 +28,7 @@ const permissionsMap: PermissionsMap = {
 
 const allScreens: ScreenConfig[] = [
   { name: 'Página Inicial', component: PainelGeral },
-  { name: 'Agricultura', component: Home },
+  { name: 'Agricultura', component: Agricultura },
   { name: 'Pecuária', component: Home },
   { name: 'Clima', component: Home },
   { name: 'Maquinários', component: Home },
@@ -38,19 +44,24 @@ function TabIcon({ name, focused }: TabIconProps) {
   const color = focused ? '#FFFFFF' : '#003E1C';
   const size = 20;
 
-  if (name === 'Maquinários') {
-    return <FontAwesome6 name="tractor" size={size} color={color} />;
+  switch (name) {
+    case 'Página Inicial':
+      return <HomeIcon width={size} height={size} color={color} />;
+    case 'Agricultura':
+      return <AgriculturaIcon width={size} height={size} color={color} />;
+    case 'Pecuária':
+      return <PecuariaIcon width={size} height={size} color={color} />;
+    case 'Maquinários':
+      return <MaquinariosIcon width={size} height={size} color={color} />;
+    case 'Perfil':
+      return <PerfilIcon width={size} height={size} color={color} />;
+    default:
+      return (
+        <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="partly-sunny-outline" size={size} color={color} />
+        </View>
+      );
   }
-
-  const icons: Record<string, string> = {
-    'Página Inicial': focused ? 'home' : 'home-outline',
-    'Agricultura': focused ? 'leaf' : 'leaf-outline',
-    'Pecuária': focused ? 'paw' : 'paw-outline',
-    'Clima': focused ? 'partly-sunny' : 'partly-sunny-outline',
-    'Perfil': focused ? 'person' : 'person-outline',
-  };
-
-  return <Ionicons name={(icons[name] ?? 'ellipse-outline') as any} size={size} color={color} />;
 }
 
 function CustomTabBar({ state, navigation }: BottomTabBarProps) {

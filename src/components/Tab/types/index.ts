@@ -17,4 +17,5 @@ export type RootStackParamList = {
   FarmLocation: undefined;
   ResetPassword: { token: string };
   Home: undefined;
+  RegistrarCultura: undefined;
 };

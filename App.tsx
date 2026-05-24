@@ -20,6 +20,7 @@ import { EmailSent } from './src/components/EmailSent';
 import { ResetPassword } from './src/components/ResetPassword';
 import { AuthProvider } from './src/context/AuthContext/AuthContext';
 import { RootTabs } from './src/components/Tab';
+import { RegistrarCultura } from './src/components/RegistrarCultura';
 import type { RootStackParamList } from './src/components/Tab/types';
 
 const linking: LinkingOptions<RootStackParamList> = {
@@ -73,6 +74,7 @@ export default function App() {
             <Stack.Screen name="EmailSent" component={EmailSent} />
             <Stack.Screen name="ResetPassword" component={ResetPassword} />
             <Stack.Screen name="Home" component={RootTabs} />
+            <Stack.Screen name="RegistrarCultura" component={RegistrarCultura} />
           </Stack.Navigator>
         </NavigationContainer>
       </AuthProvider>

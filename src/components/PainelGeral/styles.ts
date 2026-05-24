@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   headerTitle: {
-    fontFamily: fonts.workSans.semiBold,
+    fontFamily: fonts.workSans.bold,
     fontSize: 24,
     color: '#003E1C',
   },
@@ -58,18 +58,18 @@ export const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    padding: 24,
+    padding: 30,
     shadowColor: '#1C1C16',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
     shadowRadius: 16,
     elevation: 3,
-    gap: 16,
+    gap: 20,
   },
   cardTop: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
   },
   cardIconBg: {
     width: 48,
@@ -107,6 +107,8 @@ export const styles = StyleSheet.create({
     fontSize: 48,
     lineHeight: 52,
     color: '#003E1C',
+    marginBottom: 5,
+    marginTop: -1
   },
   cardLabel: {
     fontFamily: fonts.workSans.medium,
@@ -130,9 +132,16 @@ export const styles = StyleSheet.create({
     color: '#003E1C',
     flex: 1,
   },
+  activitiesLink: {
+    fontFamily: fonts.workSans.bold,
+    fontSize: 14,
+    color: '#003E1C',
+  },
   activityCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderLeftWidth: 4,
+    borderLeftColor: '#003E1C',
     padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
@@ -193,6 +202,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: 24,
     gap: 12,
+  },
+  editorialBg: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
   editorialBadge: {
     alignSelf: 'flex-start',

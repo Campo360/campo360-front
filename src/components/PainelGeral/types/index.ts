@@ -1,9 +1,12 @@
+import React from 'react';
+
 export interface Culture {
   id: number;
   cultureName: string;
   area: number;
   plantingDate: string;
   harvestDays: number;
+  estimatedHarvestDate: string | null;
   status: string;
 }
 
@@ -28,7 +31,7 @@ export interface DashboardSummary {
 }
 
 export interface SummaryCardProps {
-  icon: string;
+  icon: React.ReactNode;
   badge: string;
   badgeType: 'green' | 'neutral';
   value: string;
