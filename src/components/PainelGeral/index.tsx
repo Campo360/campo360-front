@@ -15,6 +15,10 @@ import { AuthContext } from '../../context/AuthContext/AuthContext';
 import { useDashboard } from './hooks/useDashboard';
 import { styles } from './styles';
 import type { SummaryCardProps, ActivityCardProps, Culture } from './types';
+import MaquinariosIcon from '../../../assets/icons/nav-maquinarios.svg';
+import PecuariaIcon from '../../../assets/icons/nav-pecuaria.svg';
+import EggIcon from '../../../assets/icons/egg.svg';
+import FieldAreaSvg from '../../../assets/field-area.svg';
 
 function SummaryCard({ icon, badge, badgeType, value, label }: SummaryCardProps) {
   const isGreen = badgeType === 'green';
@@ -22,7 +26,7 @@ function SummaryCard({ icon, badge, badgeType, value, label }: SummaryCardProps)
     <View style={styles.card}>
       <View style={styles.cardTop}>
         <View style={styles.cardIconBg}>
-          <Ionicons name={icon as any} size={22} color="#8FCAFB" />
+          {icon}
         </View>
         <View style={[styles.cardBadge, isGreen ? styles.cardBadgeGreen : styles.cardBadgeNeutral]}>
           <Text style={[styles.cardBadgeText, isGreen ? styles.cardBadgeTextGreen : styles.cardBadgeTextNeutral]}>
@@ -52,15 +56,23 @@ function ActivityCard({ title, subtitle, timeLabel }: ActivityCardProps) {
   );
 }
 
-function formatHarvestDate(plantingDate: string | null, harvestDays: number | null): string {
-  if (!plantingDate || !harvestDays) return 'A definir';
-  const planting = new Date(plantingDate);
-  planting.setDate(planting.getDate() + harvestDays);
+const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+function parseLocalDate(isoString: string): Date {
+  const [y, m, d] = isoString.split('T')[0].split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function formatHarvestDate(estimatedHarvestDate: string | null): string {
+  if (!estimatedHarvestDate) return 'A definir';
+  const harvest = parseLocalDate(estimatedHarvestDate);
   const today = new Date();
-  const diff = Math.ceil((planting.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-  if (diff <= 0) return 'Em colheita';
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.ceil((harvest.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  if (diff < 0) return 'Em colheita';
+  if (diff === 0) return 'HOJE';
   if (diff === 1) return 'AMANHÃ';
-  return `Em ${diff} dias`;
+  return `${harvest.getDate()} ${MONTHS[harvest.getMonth()]} ${harvest.getFullYear()}`;
 }
 
 export function PainelGeral() {
@@ -86,7 +98,7 @@ export function PainelGeral() {
 
       <View style={styles.header}>
         <View style={styles.headerBrand}>
-          <Ionicons name="leaf" size={22} color="#003E1C" />
+          <MaquinariosIcon width={22} height={22} color="#003E1C" />
           <Text style={styles.headerTitle}>Campo360</Text>
         </View>
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
@@ -117,7 +129,7 @@ export function PainelGeral() {
           <View style={styles.sectionCards}>
             {showAgricultura && (
               <SummaryCard
-                icon="leaf-outline"
+                icon={<MaquinariosIcon width={30} height={30} color="#A8D4B5" />}
                 badge="Ativas"
                 badgeType="green"
                 value={String(summary?.cultures?.active ?? 0)}
@@ -126,7 +138,7 @@ export function PainelGeral() {
             )}
             {showPecuaria && (
               <SummaryCard
-                icon="paw-outline"
+                icon={<PecuariaIcon width={28} height={28} color="#A8D4B5" />}
                 badge="Total"
                 badgeType="neutral"
                 value={String(summary?.animals?.active ?? 0)}
@@ -135,7 +147,7 @@ export function PainelGeral() {
             )}
             {showPecuaria && (
               <SummaryCard
-                icon="egg-outline"
+                icon={<EggIcon width={24} height={24} color="#A8D4B5" />}
                 badge="Hoje"
                 badgeType="green"
                 value={(summary?.eggs?.today ?? 0).toLocaleString('pt-BR')}
@@ -147,6 +159,9 @@ export function PainelGeral() {
           <View style={styles.sectionActivities}>
             <View style={styles.activitiesHeader}>
               <Text style={styles.activitiesTitle}>{'Atividades\nPendentes'}</Text>
+              <TouchableOpacity>
+                <Text style={styles.activitiesLink}>Ver Agenda →</Text>
+              </TouchableOpacity>
             </View>
 
             {nextHarvests.length === 0 ? (
@@ -159,13 +174,19 @@ export function PainelGeral() {
                   key={culture.id}
                   title={`Colheita prevista: ${culture.cultureName}`}
                   subtitle={`${culture.area} ha plantados`}
-                  timeLabel={formatHarvestDate(culture.plantingDate, culture.harvestDays)}
+                  timeLabel={formatHarvestDate(culture.estimatedHarvestDate)}
                 />
               ))
             )}
           </View>
 
           <View style={styles.editorial}>
+            <FieldAreaSvg
+              width="100%"
+              height="100%"
+              style={styles.editorialBg}
+              preserveAspectRatio="xMidYMid slice"
+            />
             <View style={styles.editorialBadge}>
               <Text style={styles.editorialBadgeText}>Relatório Mensal</Text>
             </View>
