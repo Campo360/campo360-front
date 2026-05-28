@@ -28,6 +28,9 @@ export interface DashboardSummary {
     active: number;
     maintenance: number;
   };
+  losses: {
+    total: number;
+  }
 }
 
 export interface SummaryCardProps {
