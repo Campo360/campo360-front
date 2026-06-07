@@ -1,0 +1,140 @@
+import { StyleSheet } from 'react-native'
+import { fonts } from '../../styles/fonts'
+
+export const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: '#FCFAEB',
+  },
+  scroll: {
+    paddingBottom: 40,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FCFAEB',
+    paddingHorizontal: 22,
+    paddingVertical: 14,
+  },
+  headerBrand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  headerTitle: {
+    fontFamily: fonts.manrope.extraBold,
+    fontSize: 24,
+    color: '#003E1C',
+  },
+  logoutButton: {
+    padding: 4,
+  },
+  titleSection: {
+    paddingHorizontal: 22,
+    paddingTop: 28,
+    paddingBottom: 20,
+    gap: 6,
+  },
+  pageTitle: {
+    fontFamily: fonts.manrope.bold,
+    fontSize: 36,
+    lineHeight: 40,
+    color: '#1C1C13',
+  },
+  pageSubtitle: {
+    fontFamily: fonts.workSans.regular,
+    fontSize: 16,
+    color: '#414941',
+    opacity: 0.8,
+  },
+  heroCard: {
+    marginHorizontal: 22,
+    height: 192,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'flex-end',
+    padding: 24,
+    gap: 4,
+  },
+  heroBg: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  heroBgImage: {
+    borderRadius: 12,
+  },
+  heroPercent: {
+    fontFamily: fonts.workSans.bold,
+    fontSize: 30,
+    color: '#003E1C',
+    lineHeight: 36,
+  },
+  heroLabel: {
+    fontFamily: fonts.workSans.medium,
+    fontSize: 14,
+    color: '#1C1C13',
+    lineHeight: 20,
+  },
+  listSection: {
+    paddingHorizontal: 22,
+    paddingTop: 24,
+    gap: 12,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  sectionTitle: {
+    fontFamily: fonts.manrope.bold,
+    fontSize: 18,
+    color: '#003E1C',
+  },
+  verTodos: {
+    fontFamily: fonts.workSans.semiBold,
+    fontSize: 14,
+    color: '#003E1C',
+  },
+  emptyState: {
+    alignItems: 'center',
+    paddingVertical: 32,
+    gap: 8,
+  },
+  emptyStateText: {
+    fontFamily: fonts.workSans.medium,
+    fontSize: 14,
+    color: '#6F7A6B',
+  },
+  fab: {
+    position: 'absolute',
+    bottom: 24,
+    right: 24,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#1E5631',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadingText: {
+    fontFamily: fonts.workSans.medium,
+    fontSize: 14,
+    color: '#6F7A6B',
+  },
+});

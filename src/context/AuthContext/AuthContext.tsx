@@ -1,16 +1,14 @@
-import React, { createContext, useState, useEffect, ReactNode } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import Toast from 'react-native-toast-message';
-import api from '../../services/api';
-import type { AuthContextType, AuthData, AuthToken, AuthUser } from './types';
+import type { AuthContextType, AuthData, AuthProviderProps, AuthToken, AuthUser } from './types'
+import { createContext, useState, useEffect } from 'react'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import Toast from 'react-native-toast-message'
+import api from '../../services/api'
 
 export const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 
-interface AuthProviderProps {
-  children: ReactNode;
-}
-
-export function AuthProvider({ children }: AuthProviderProps) {
+export function AuthProvider({
+  children
+}: AuthProviderProps) {
   const [auth, setAuth] = useState<AuthData | null>(null);
   const [loading, setLoading] = useState(true);
 

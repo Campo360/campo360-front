@@ -1,0 +1,29 @@
+import { StyleSheet } from 'react-native'
+import { fonts } from '../../../../styles/fonts'
+
+export const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: '#FCFAEB' },
+  scroll: { paddingBottom: 48 },
+
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 22, paddingVertical: 8 },
+  backButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+
+  titleSection: { paddingHorizontal: 22, paddingTop: 8, paddingBottom: 28, gap: 6 },
+  badge: { fontFamily: fonts.workSans.bold, fontSize: 11, color: '#003E1C', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 },
+  pageTitle: { fontFamily: fonts.manrope.bold, fontSize: 38, color: '#1C1C13' },
+  pageSubtitle: { fontFamily: fonts.workSans.regular, fontSize: 16, color: '#414941', opacity: 0.8 },
+
+  filtersSection: { paddingHorizontal: 22, gap: 12, marginBottom: 20 },
+  searchBar: {
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    backgroundColor: '#FFFFFF', borderRadius: 12,
+    paddingHorizontal: 14, paddingVertical: 12,
+    borderWidth: 1, borderColor: '#EAE9DA',
+  },
+  searchInput: { flex: 1, fontFamily: fonts.workSans.regular, fontSize: 14, color: '#1C1C13', padding: 0 },
+
+  listSection: { paddingHorizontal: 22, gap: 12 },
+  errorText: { fontFamily: fonts.workSans.medium, fontSize: 14, color: '#6F7A6B' },
+  emptyState: { alignItems: 'center', paddingVertical: 48, gap: 12 },
+  emptyText: { fontFamily: fonts.workSans.medium, fontSize: 14, color: '#6F7A6B', textAlign: 'center' },
+});

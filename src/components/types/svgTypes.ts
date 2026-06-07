@@ -1,0 +1,1 @@
+export type SvgComponent = React.ComponentType<{ width: number; height: number; color: string }>;
