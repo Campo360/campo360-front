@@ -13,7 +13,7 @@ export const colors = {
     input: '#F7F4E9',
     inputWhite: '#FFFFFF',
     profileSelector: '#F6F4E5',
-    infoCard: '#F6F4E5',
+    infoCard: '#FFFFFF',
     infoIcon: '#E5E3D4',
   },
   text: {

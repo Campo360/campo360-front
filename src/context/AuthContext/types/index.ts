@@ -1,3 +1,5 @@
+import { ReactNode } from "react"
+
 export interface AuthUser {
   id: number;
   fullName: string | null;
@@ -5,6 +7,8 @@ export interface AuthUser {
   profileType: number;
   city: string | null;
   state: string | null;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface AuthToken {
@@ -24,4 +28,8 @@ export interface AuthContextType {
   logout: () => Promise<void>;
   updateUser: (fields: Partial<AuthUser>) => Promise<void>;
   loading: boolean;
+}
+
+export interface AuthProviderProps {
+  children: ReactNode;
 }
