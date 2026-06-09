@@ -28,11 +28,11 @@ import { InputField } from '../../../../components/inputField'
 import { pickImage } from '../../../../utils/pickImage'
 import { useState } from 'react'
 import { styles } from './styles'
-
-const vacaNormalImg = require('@assets/vaca-normal.jpg')
 import PecPhotoCameraIcon from '@icons/pec-photo-camera.svg'
 import GlobalCalendarIcon from '@icons/global-calendar.svg'
 import Toast from 'react-native-toast-message'
+
+const vacaNormalImg = require('@assets/vaca-normal.jpg')
 
 export function CadastrarAnimal() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();

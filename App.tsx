@@ -8,6 +8,18 @@ import { useFonts, Manrope_700Bold, Manrope_800ExtraBold } from '@expo-google-fo
 import { NavigationContainer, LinkingOptions } from '@react-navigation/native'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { PoliticaPrivacidade } from './src/pages/perfil/components/politicaPrivacidade'
+import { TermosDeUso } from './src/pages/perfil/components/termosDeUso'
+import { EditarPerfil } from './src/pages/perfil/components/editarPerfil'
+import { AgendarManutencao } from './src/pages/maquinarios/components/agendarManutencao'
+import { EditarVacina } from './src/pages/pecuaria/components/editarVacina'
+import { EditarPeso } from './src/pages/pecuaria/components/editarPeso'
+import { EditarManutencao } from './src/pages/maquinarios/components/editarManutencao'
+import { EditarMaquinario } from './src/pages/maquinarios/components/editarMaquinario'
+import { EditarUso } from './src/pages/maquinarios/components/editarUso'
+import { RegistrarUso } from './src/pages/maquinarios/components/registrarUso'
+import { DetalhesMaquinario } from './src/pages/maquinarios/components/detalhesMaquinario'
+import { CadastrarMaquinario } from './src/pages/maquinarios/components/cadastrarMaquinario'
 import { HistoricoProducaoLeite } from './src/pages/pecuaria/components/historicoProducaoLeite'
 import { HistoricoProducaoOvos } from './src/pages/pecuaria/components/historicoProducaoOvos'
 import { HistoricoColheitas } from './src/pages/agricultura/components/historicoColheita'
@@ -101,6 +113,18 @@ export default function App() {
             <Stack.Screen name="HistoricoProducaoOvos" component={HistoricoProducaoOvos} />
             <Stack.Screen name="HistoricoProducaoLeite" component={HistoricoProducaoLeite} />
             <Stack.Screen name="EditarCultura" component={EditarCultura} />
+            <Stack.Screen name="CadastrarMaquinario" component={CadastrarMaquinario} />
+            <Stack.Screen name="DetalhesMaquinario" component={DetalhesMaquinario} />
+            <Stack.Screen name="AgendarManutencao" component={AgendarManutencao} />
+            <Stack.Screen name="RegistrarUso" component={RegistrarUso} />
+            <Stack.Screen name="EditarMaquinario" component={EditarMaquinario} />
+            <Stack.Screen name="EditarUso" component={EditarUso} />
+            <Stack.Screen name="EditarManutencao" component={EditarManutencao} />
+            <Stack.Screen name="EditarVacina" component={EditarVacina} />
+            <Stack.Screen name="EditarPeso" component={EditarPeso} />
+            <Stack.Screen name="EditarPerfil" component={EditarPerfil} />
+            <Stack.Screen name="TermosDeUso" component={TermosDeUso} />
+            <Stack.Screen name="PoliticaPrivacidade" component={PoliticaPrivacidade} />
           </Stack.Navigator>
         </NavigationContainer>
       </AuthProvider>

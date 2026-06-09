@@ -82,11 +82,9 @@ export function Rebanho() {
         <View style={styles.listSection}>
           <View style={styles.listSectionHeader}>
             <Text style={styles.sectionTitle}>Histórico de Abates</Text>
-            {slaughteredAnimals.length > 0 && (
-              <TouchableOpacity onPress={() => navigation.navigate('HistoricoAbates')}>
-                <Text style={styles.verTodosLink}>Ver Todos →</Text>
-              </TouchableOpacity>
-            )}
+            <TouchableOpacity onPress={() => navigation.navigate('HistoricoAbates')}>
+              <Text style={styles.verTodosLink}>Ver Todos →</Text>
+            </TouchableOpacity>
           </View>
 
           {slaughteredAnimals.length === 0 ? (

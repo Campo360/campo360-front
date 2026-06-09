@@ -5,13 +5,15 @@ import {
   ActivityIndicator,
 } from 'react-native'
 import { getAlert, weatherCircleBg, weatherIconColor } from '@/utils/general'
+import { useContext, useState, useCallback } from 'react'
 import { dayOfWeek, weatherCondition } from '@/utils/formatters'
 import { WeatherIconProps } from './types/climaTypes'
+import { useFocusEffect } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AuthContext } from '../../context/AuthContext/AuthContext'
 import { BrandHeader } from '../../components/brandHeader'
 import { PageHeader } from '../../components/pageHeader'
-import { useContext } from 'react'
+import { readPref } from '@/hooks/usePreferences'
 import { StatusBar } from 'expo-status-bar'
 import { useClima } from './hooks/useClima'
 import { styles } from './styles'
@@ -39,6 +41,11 @@ function WeatherIcon({ code, size = 24, color }: WeatherIconProps) {
 export function Clima() {
   const { auth } = useContext(AuthContext);
   const { data, isLoading, isError } = useClima();
+  const [showAlert, setShowAlert] = useState(true);
+
+  useFocusEffect(useCallback(() => {
+    readPref('alertasClimaticos').then(setShowAlert);
+  }, []));
 
   const city = auth?.user?.city;
   const hasLocation = !!auth?.user?.latitude && !!auth?.user?.longitude;
@@ -113,7 +120,7 @@ export function Clima() {
               </View>
             </View>
 
-            {alert && (
+            {alert && showAlert && (
               <View style={styles.alertCard}>
                 <View style={styles.alertIconBox}>
                   <GlobalErrorIcon width={20} height={20} color="#F9C80E" />

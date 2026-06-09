@@ -10,3 +10,4 @@ export * from './selectModalTypes';
 export * from './selectFieldTypes';
 export * from './heroImageTypes';
 export * from './pageHeaderTypes';
+export * from './climateTypes';

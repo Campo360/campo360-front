@@ -16,6 +16,7 @@ import { styles } from './styles'
 import GlobalArrowBackIcon from '@icons/global-arrow-back.svg'
 import GlobalSearchIcon from '@icons/global-search.svg'
 import PecVaccinesIcon from '@icons/pec-vaccines.svg'
+import GlobalEditIcon from '@icons/global-edit.svg'
 
 export function HistoricoVacinacao() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -96,6 +97,13 @@ export function HistoricoVacinacao() {
                   )}
                 </View>
                 <Text style={styles.vaccineDate}>{formatFullDate(v.applicationDate)}</Text>
+                <TouchableOpacity
+                  style={styles.editCardButton}
+                  onPress={() => navigation.navigate('EditarVacina', { vaccine: v, animalId })}
+                  activeOpacity={0.6}
+                >
+                  <GlobalEditIcon width={16} height={16} color="#9E9E8D" />
+                </TouchableOpacity>
               </View>
             ))
           )}

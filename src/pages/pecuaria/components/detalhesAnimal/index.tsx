@@ -205,10 +205,20 @@ export function DetalhesAnimal() {
                   <View style={styles.weightTimelineConnector} />
                   {timelineWeights.map((w, i) => (
                     <View key={w.id} style={styles.weightTimelineCol}>
-                      <View style={[
-                        styles.weightTimelineDot,
-                        i === timelineWeights.length - 1 && styles.weightTimelineDotActive,
-                      ]} />
+                      <TouchableOpacity
+                        onPress={() => navigation.navigate('EditarPeso', {
+                          weight: w,
+                          animalId: animal.id,
+                          identification: animal.identification,
+                        })}
+                        activeOpacity={0.7}
+                        hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                      >
+                        <View style={[
+                          styles.weightTimelineDot,
+                          i === timelineWeights.length - 1 && styles.weightTimelineDotActive,
+                        ]} />
+                      </TouchableOpacity>
                     </View>
                   ))}
                 </View>
@@ -251,6 +261,13 @@ export function DetalhesAnimal() {
                   )}
                 </View>
                 <Text style={styles.vaccineDate}>{formatFullDate(v.applicationDate)}</Text>
+                <TouchableOpacity
+                  style={styles.editCardButton}
+                  onPress={() => navigation.navigate('EditarVacina', { vaccine: v, animalId: animal.id })}
+                  activeOpacity={0.6}
+                >
+                  <GlobalEditIcon width={16} height={16} color="#9E9E8D" />
+                </TouchableOpacity>
               </View>
             ))}
           </View>

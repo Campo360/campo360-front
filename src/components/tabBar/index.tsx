@@ -6,11 +6,12 @@ import { BottomTabBarProps } from '@react-navigation/bottom-tabs'
 import { AuthContext } from '../../context/AuthContext/AuthContext'
 import { PainelGeral } from '@/pages/painelGeral'
 import { Agricultura } from '@/pages/agricultura'
+import { Maquinarios } from '@/pages/maquinarios'
 import { useContext } from 'react'
 import { Pecuaria } from '@/pages/pecuaria'
-import { Clima } from '@/pages/clima'
+import { Perfil } from '@/pages/perfil'
 import { styles } from './styles'
-import { Home } from '@/pages/home'
+import { Clima } from '@/pages/clima'
 import NavPartyCloudyDayIcon from '@icons/nav-party-cloudy-day.svg'
 import AgriculturaIcon from '@icons/nav-agricultura.svg'
 import MaquinariosIcon from '@icons/nav-maquinarios.svg'
@@ -31,8 +32,8 @@ const allScreens: ScreenConfig[] = [
   { name: 'Agricultura', component: Agricultura },
   { name: 'Pecuária', component: Pecuaria },
   { name: 'Clima', component: Clima },
-  { name: 'Maquinários', component: Home },
-  { name: 'Perfil', component: Home },
+  { name: 'Maquinários', component: Maquinarios },
+  { name: 'Perfil', component: Perfil },
 ];
 
 function TabIcon({

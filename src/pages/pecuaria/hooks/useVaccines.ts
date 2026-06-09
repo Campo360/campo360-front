@@ -11,6 +11,23 @@ export function useVaccines(animalId: number | null) {
   });
 }
 
+export function useUpdateVaccine(vaccineId: number, animalId: number) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: {
+      vaccineType?: string;
+      applicationDate?: string;
+      nextDoseDate?: string;
+      responsible?: string;
+      observations?: string;
+    }) => api.put(`/vaccines/${vaccineId}`, payload).then((r) => r.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['vaccines', animalId] });
+    },
+  });
+}
+
 export function useCreateVaccine(animalId: number) {
   const queryClient = useQueryClient();
 

@@ -20,7 +20,7 @@ import { BrandHeader } from '../../components/brandHeader'
 import { useContext } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import { styles } from './styles'
-import MaquinariosIcon from '@icons/nav-maquinarios.svg'
+import AgriculturaIcon from '@icons/nav-agricultura.svg'
 import PecuariaIcon from '@icons/nav-pecuaria.svg'
 import EggIcon from '@icons/pec-egg.svg'
 
@@ -66,7 +66,7 @@ export function PainelGeral() {
           <View style={styles.sectionCards}>
             {showAgricultura && (
               <SumarioCard
-                icon={<MaquinariosIcon width={30} height={30} color="#A8D4B5" />}
+                icon={<AgriculturaIcon width={26} height={26} color="#A8D4B5" />}
                 badge="Ativas"
                 badgeType="green"
                 value={String(summary?.cultures?.active ?? 0)}
@@ -75,7 +75,7 @@ export function PainelGeral() {
             )}
             {showPecuaria && (
               <SumarioCard
-                icon={<PecuariaIcon width={28} height={28} color="#A8D4B5" />}
+                icon={<PecuariaIcon width={26} height={26} color="#A8D4B5" />}
                 badge="Total"
                 badgeType="neutral"
                 value={String(summary?.animals?.active ?? 0)}
