@@ -73,10 +73,10 @@ export type CreateEditAnimalFormData = {
 };
 
 export type DetalhesAnimalRoute = RouteProp<{ DetalhesAnimal: { animalId: number } }, 'DetalhesAnimal'>;
-
 export type EditarAnimalRoute = RouteProp<RootStackParamList, 'EditarAnimal'>;
-
 export type HistoricoVacinacaoRoute = RouteProp<RootStackParamList, 'HistoricoVacinacao'>;
+export type EditarPesoRoute = RouteProp<RootStackParamList, 'EditarPeso'>;
+export type EditarVacinaRoute = RouteProp<RootStackParamList, 'EditarVacina'>;
 
 export type Tab = 'rebanho' | 'ovos' | 'leite';
 

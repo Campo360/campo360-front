@@ -108,6 +108,20 @@ export function typeLabelFor(type: AnimalType): string {
   return 'Aves';
 }
 
+export function formatMonthYear(iso: string): string {
+  const d = parseLocalDate(iso);
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+export function formatDaysUntilMaintenance(iso: string): string {
+  const d = parseLocalDate(iso);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffDays = Math.round((d.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  if (diffDays <= 0) return 'Em revisão';
+  return `Revisão ${diffDays}d`;
+}
+
 export function weatherCondition(code: number): string {
   if (code === 0) return 'Céu limpo';
   if (code <= 2) return 'Parcialmente nublado';

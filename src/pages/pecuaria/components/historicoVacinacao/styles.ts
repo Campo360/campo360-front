@@ -159,4 +159,10 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: '#6F7A6B',
   },
+  editCardButton: {
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

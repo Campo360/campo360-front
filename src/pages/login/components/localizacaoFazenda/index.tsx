@@ -10,41 +10,17 @@ import {
 } from 'react-native'
 import type { FarmLocationFormData, FarmNav } from '../../types/loginTypes'
 import { useContext, useRef, useState } from 'react'
+import { GeoResult, SelectedLocation } from '@/components/types/globalTypes'
 import { useFarmLocation } from '../../hooks/useFarmLocation'
 import { GradientButton } from '../../../../components/gradientButton'
 import { useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AuthContext } from '../../../../context/AuthContext/AuthContext'
 import { StatusBar } from 'expo-status-bar'
+import { STATE_MAP } from '@/enum/login'
 import { styles } from './styles'
 import GlobalLocationOnIcon from '@icons/global-location-on.svg'
 import Toast from 'react-native-toast-message'
-
-interface GeoResult {
-  id: number;
-  name: string;
-  latitude: number;
-  longitude: number;
-  admin1: string;
-  country_code: string;
-}
-
-interface SelectedLocation {
-  city: string;
-  state: string;
-  latitude: number;
-  longitude: number;
-}
-
-const STATE_MAP: Record<string, string> = {
-  'Acre': 'AC', 'Alagoas': 'AL', 'Amapá': 'AP', 'Amazonas': 'AM',
-  'Bahia': 'BA', 'Ceará': 'CE', 'Distrito Federal': 'DF', 'Espírito Santo': 'ES',
-  'Goiás': 'GO', 'Maranhão': 'MA', 'Mato Grosso': 'MT', 'Mato Grosso do Sul': 'MS',
-  'Minas Gerais': 'MG', 'Pará': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR',
-  'Pernambuco': 'PE', 'Piauí': 'PI', 'Rio de Janeiro': 'RJ', 'Rio Grande do Norte': 'RN',
-  'Rio Grande do Sul': 'RS', 'Rondônia': 'RO', 'Roraima': 'RR', 'Santa Catarina': 'SC',
-  'São Paulo': 'SP', 'Sergipe': 'SE', 'Tocantins': 'TO',
-};
 
 export function FarmLocation() {
   const navigation = useNavigation<FarmNav>();
