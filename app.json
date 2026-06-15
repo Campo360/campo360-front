@@ -4,7 +4,7 @@
     "slug": "campo360-front_end",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
@@ -17,20 +17,21 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/logo.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
       "softwareKeyboardLayoutMode": "resize",
-      "package": "com.anonymous.campo360front_end"
+      "package": "com.campo360.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "extra": {
       "eas": {
-        "projectId": "145a22c6-daaf-4677-8ef8-53792e18e141"
+        "projectId": "9c60dd11-d350-4c2b-a573-bf98babdd295"
       }
-    }
+    },
+    "owner": "alissonoliveiradev"
   }
 }
