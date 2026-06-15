@@ -5,7 +5,7 @@ import GlobalRemoveIcon from '@icons/global-remove.svg'
 import SelectCheckIcon from '@icons/select-check.svg'
 
 const RULES: Rule[] = [
-  { label: 'Mínimo 8 caracteres', test: (p) => p.length >= 8 },
+  { label: 'Mínimo 12 caracteres', test: (p) => p.length >= 12 },
   { label: 'Uma letra maiúscula (A-Z)', test: (p) => /[A-Z]/.test(p) },
   { label: 'Uma letra minúscula (a-z)', test: (p) => /[a-z]/.test(p) },
   { label: 'Um número (0-9)', test: (p) => /[0-9]/.test(p) },

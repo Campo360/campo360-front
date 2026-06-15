@@ -17,6 +17,22 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const config = error.config;
+    if (error.code === 'ERR_NETWORK' && !config._retried) {
+      config._retried = true;
+      const method = config.method?.toUpperCase();
+      if (method !== 'GET') {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+      }
+      return api(config);
+    }
+    return Promise.reject(error);
+  }
+);
+
 
 export default api;
 

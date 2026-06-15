@@ -127,7 +127,7 @@ export function Register() {
                   render={({ field: { onChange, value } }) => (
                     <PasswordInput
                       label="Senha"
-                      placeholder="Mínimo 8 caracteres"
+                      placeholder="Mínimo 12 caracteres"
                       value={value}
                       onChangeText={onChange}
                       error={errors.password?.message}

@@ -8,7 +8,7 @@ export const loginSchema = yup.object({
 const passwordSchema = yup
   .string()
   .required('Senha obrigatória')
-  .min(8, 'Mínimo 8 caracteres')
+  .min(12, 'Mínimo 12 caracteres')
   .matches(/[A-Z]/, 'Deve ter ao menos uma letra maiúscula')
   .matches(/[a-z]/, 'Deve ter ao menos uma letra minúscula')
   .matches(/[0-9]/, 'Deve ter ao menos um número')
