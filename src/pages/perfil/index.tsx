@@ -4,6 +4,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Switch,
+  RefreshControl,
 } from 'react-native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -13,6 +14,7 @@ import { PROFILE_LABEL } from '@/enum/perfil'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AuthContext } from '@/context/AuthContext/AuthContext'
 import { getInitials } from '@/utils/general'
+import { useRefresh } from '@/hooks/useRefresh'
 import { useContext } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import { styles } from './styles'
@@ -28,20 +30,21 @@ export function Perfil() {
   const { auth, logout } = useContext(AuthContext)
 
   const { prefs, toggle } = usePreferences()
+  const { refreshing, onRefresh } = useRefresh()
 
   const user = auth?.user
   const initials = getInitials(user?.fullName ?? null)
   const roleLabel = PROFILE_LABEL[user?.profileType ?? 0] ?? 'Agricultor'
 
   async function handleLogout() {
-    navigation.getParent()?.reset({ index: 0, routes: [{ name: 'Login' }] })
     await logout()
+    navigation.getParent()?.reset({ index: 0, routes: [{ name: 'Login' }] })
   }
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}>
 
         <Text style={styles.pageTitle}>Perfil</Text>
 

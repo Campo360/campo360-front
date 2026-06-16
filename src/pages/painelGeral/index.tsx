@@ -4,6 +4,7 @@
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -12,6 +13,7 @@ import { HeroImageCard } from '@/components/heroImageCard'
 import { AtividadeCard } from './components/atividadeCard'
 import { useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useRefresh } from '@/hooks/useRefresh'
 import { useDashboard } from './hooks/useDashboard'
 import type { Culture } from './types/painelGeralTypes'
 import { AuthContext } from '../../context/AuthContext/AuthContext'
@@ -29,6 +31,7 @@ const fieldAreaImg = require('@assets/field-area.jpg');
 export function PainelGeral() {
   const { auth } = useContext(AuthContext);
   const { data: summary, isLoading, isError } = useDashboard();
+  const { refreshing, onRefresh } = useRefresh();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const profileType = auth?.user?.profileType;
@@ -43,7 +46,7 @@ export function PainelGeral() {
 
       <BrandHeader />
 
-      {isLoading ? (
+      {(isLoading && !refreshing) ? (
         <View style={styles.centered}>
           <ActivityIndicator color="#1E5631" />
         </View>
@@ -55,6 +58,7 @@ export function PainelGeral() {
         <ScrollView
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
         >
           <View style={styles.hero}>
             <Text style={styles.heroTitle}>Painel Geral</Text>

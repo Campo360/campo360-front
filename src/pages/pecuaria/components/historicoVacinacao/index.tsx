@@ -1,4 +1,5 @@
-﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import type { HistoricoVacinacaoRoute } from '../../types/pecuariaTypes'
 import { useNavigation, useRoute } from '@react-navigation/native'
@@ -24,6 +25,7 @@ export function HistoricoVacinacao() {
   const { animalId, identification } = route.params;
 
   const { data: vaccines = [], isLoading, isError } = useVaccines(animalId);
+  const { refreshing, onRefresh } = useRefresh();
   const [search, setSearch] = useState('');
   const [period, setPeriod] = useState<PeriodFilter>('all');
 
@@ -43,6 +45,7 @@ export function HistoricoVacinacao() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
       >
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>

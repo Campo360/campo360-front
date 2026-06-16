@@ -17,7 +17,7 @@ import { AuthContext } from '../../context/AuthContext/AuthContext'
 import { loginSchema } from '../../schemas/loginSchemas'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { InputField } from '../../components/inputField'
-import { useContext } from 'react'
+import { useContext, useEffect } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import { useLogin } from './hooks/useLogin'
 import { colors } from '../../styles/colors'
@@ -28,8 +28,8 @@ const logo = require('@assets/logo.png');
 
 export function Login() {
   const navigation = useNavigation<AuthNav>();
-  const { login } = useContext(AuthContext);
-  const { mutate, isPending } = useLogin();
+  const { login, auth } = useContext(AuthContext);
+  const { mutateAsync, isPending } = useLogin();
 
   const {
     control,
@@ -40,24 +40,33 @@ export function Login() {
     defaultValues: { email: '', password: '' },
   });
 
-  function onSubmit({ email, password }: LoginFormData) {
-    mutate({ email, password }, {
-      onSuccess: async (response) => {
-        await login(response.data.token, response.data.user);
-        if (!response.data.user.city) {
-          navigation.replace('FarmLocation');
-        } else {
-          navigation.replace('Home');
-        }
-      },
-      onError: (error: any) => {
-        Toast.show({
-          type: 'error',
-          text1: 'Erro ao entrar',
-          text2: error.response?.data?.message || 'Falha no login.',
-        });
-      },
-    });
+  useEffect(() => {
+    if (auth?.token?.token) {
+      if (!auth.user.city) {
+        navigation.replace('FarmLocation');
+      } else {
+        navigation.replace('Home');
+      }
+    }
+  }, [auth]);
+
+  async function onSubmit({ email, password }: LoginFormData) {
+    try {
+      const response = await mutateAsync({ email, password });
+      const { token, user } = response.data;
+      await login(token, user);
+      if (!user.city) {
+        navigation.replace('FarmLocation');
+      } else {
+        navigation.replace('Home');
+      }
+    } catch (error: any) {
+      Toast.show({
+        type: 'error',
+        text1: 'Erro ao entrar',
+        text2: error.response?.data?.message ?? 'Falha no login.',
+      });
+    }
   }
 
   return (

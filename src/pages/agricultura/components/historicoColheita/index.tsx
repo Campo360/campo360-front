@@ -1,4 +1,5 @@
-import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { filterByPeriodCulture } from '@/utils/general'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -19,6 +20,7 @@ import GlobalSearchIcon from '@icons/global-search.svg'
 export function HistoricoColheitas() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { data: allCultures = [], isLoading, isError } = useCulturas();
+  const { refreshing, onRefresh } = useRefresh();
 
   const harvested = useMemo(() => allCultures.filter((c) => c.status === 'colhida'), [allCultures]);
 
@@ -33,7 +35,7 @@ export function HistoricoColheitas() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}>
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
             <GlobalArrowBackIcon width={24} height={24} color="#003E1C" />

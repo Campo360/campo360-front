@@ -1,12 +1,9 @@
 import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native'
 import { maskDate, parseDateBR, parseProductionDate } from '@/utils/formatters'
 import { useAllEggProducoes, useCreateEggProducao } from '../../hooks/useEggProducoes'
@@ -93,11 +90,8 @@ export function ProducaoOvos() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <View>
+      <View style={styles.scroll}>
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>PECUÁRIA / AVICULTURA</Text>
           <Text style={styles.sectionTitle}>Produção de Ovos do Dia</Text>
@@ -203,7 +197,7 @@ export function ProducaoOvos() {
         <HeroImageCard source={producaoOvosImg} height={220} style={{ marginTop: 44 }}>
           <Text style={styles.imageCardText}>Qualidade Premium</Text>
         </HeroImageCard>
-      </ScrollView>
+      </View>
 
       <SelectModal
         visible={lotModalOpen}
@@ -217,6 +211,6 @@ export function ProducaoOvos() {
         onClose={() => setLotModalOpen(false)}
         emptyMessage="Nenhum lote de aves ativo cadastrado."
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }

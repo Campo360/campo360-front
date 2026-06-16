@@ -4,6 +4,7 @@
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -13,6 +14,7 @@ import { useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CulturaCard } from './components/culturaCard'
 import { BrandHeader } from '../../components/brandHeader'
+import { useRefresh } from '@/hooks/useRefresh'
 import { useCulturas } from './hooks/useCulturas'
 import { PageHeader } from '@/components/pageHeader'
 import { StatusBar } from 'expo-status-bar'
@@ -24,6 +26,7 @@ const soybeanFieldImg = require('@assets/soybean-field.jpg')
 
 export function Agricultura() {
   const { data: cultures = [], isLoading, isError } = useCulturas();
+  const { refreshing, onRefresh } = useRefresh();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const activeCultures = cultures.filter((c) => c.status !== 'colhida');
@@ -40,7 +43,7 @@ export function Agricultura() {
 
       <BrandHeader />
 
-      {isLoading ? (
+      {(isLoading && !refreshing) ? (
         <View style={styles.centered}>
           <ActivityIndicator color="#1E5631" />
         </View>
@@ -52,6 +55,7 @@ export function Agricultura() {
         <ScrollView
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
         >
           <PageHeader title="Culturas" subtitle="Acompanhe suas culturas e o histórico da safra" />
 

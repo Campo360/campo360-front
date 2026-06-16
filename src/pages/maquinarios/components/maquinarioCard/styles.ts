@@ -22,6 +22,8 @@ export const styles = StyleSheet.create({
     resizeMode: 'cover',
     marginLeft: 8,
     marginRight: 3,
+    marginTop: 4,
+    marginBottom: 4,
     borderRadius: 10,
   },
   imagePlaceholder: {

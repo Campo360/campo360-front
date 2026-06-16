@@ -1,4 +1,5 @@
-import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { filterByPeriodProducao } from '@/utils/general'
 import { useAllMilkProducoes } from '../../hooks/useMilkProducoes'
@@ -20,6 +21,7 @@ import PecGoutIcon from '@icons/pec-gout.svg'
 export function HistoricoProducaoLeite() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { data: producoes = [], isLoading, isError } = useAllMilkProducoes();
+  const { refreshing, onRefresh } = useRefresh();
   const { data: animals = [] } = useAnimais({ type: 'leite' });
   const [search, setSearch] = useState('');
   const [period, setPeriod] = useState<PeriodFilter>('all');
@@ -44,6 +46,7 @@ export function HistoricoProducaoLeite() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
       >
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>

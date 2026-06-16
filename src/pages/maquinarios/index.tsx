@@ -5,6 +5,7 @@ import {
   ScrollView,
   ActivityIndicator,
   TouchableOpacity,
+  RefreshControl,
 } from 'react-native'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { useMemo, useState, useCallback } from 'react'
@@ -18,6 +19,7 @@ import { useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { FilterChips } from '@/components/filterChips'
 import { BrandHeader } from '@/components/brandHeader'
+import { useRefresh } from '@/hooks/useRefresh'
 import { useMaquinas } from './hooks/useMaquinas'
 import { PageHeader } from '@/components/pageHeader'
 import { StatusBar } from 'expo-status-bar'
@@ -30,6 +32,7 @@ export function Maquinarios() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>()
   const { data: machines = [], isLoading, isError } = useMaquinas()
   const queryClient = useQueryClient()
+  const { refreshing, onRefresh } = useRefresh()
 
   useFocusEffect(useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ['maquinas'] })
@@ -54,7 +57,7 @@ export function Maquinarios() {
       <StatusBar style="dark" />
       <BrandHeader />
 
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}>
         <PageHeader
           title="Maquinários"
           subtitle="Acompanhe o inventário e o estado da sua frota"

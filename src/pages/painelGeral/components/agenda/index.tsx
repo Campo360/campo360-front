@@ -1,4 +1,5 @@
-﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { filterByPeriodCulture } from '@/utils/general'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -18,6 +19,7 @@ import GlobalSearchIcon from '@icons/global-search.svg'
 export function Agenda() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { data: cultures = [], isLoading, isError } = useCulturas();
+  const { refreshing, onRefresh } = useRefresh();
 
   const [search, setSearch] = useState('');
   const [period, setPeriod] = useState<PeriodFilter>('all');
@@ -38,6 +40,7 @@ export function Agenda() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
       >
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>

@@ -1,12 +1,9 @@
 ﻿import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native'
 import { useAllMilkProducoes, useCreateMilkProducao } from '../../hooks/useMilkProducoes'
 import { maskDate, parseDateBR, parseProductionDate } from '@/utils/formatters'
@@ -89,11 +86,8 @@ export function ProducaoLeite() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <View>
+      <View style={styles.scroll}>
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>PECUÁRIA / LEITEIRO</Text>
           <Text style={styles.sectionTitle}>Produção de Leite do Dia</Text>
@@ -200,7 +194,7 @@ export function ProducaoLeite() {
         <HeroImageCard source={vacaLeiteiraImg} height={220} style={{ marginTop: 44 }}>
           <Text style={styles.imageCardText}>Qualidade Premium</Text>
         </HeroImageCard>
-      </ScrollView>
+      </View>
 
       <SelectModal
         visible={animalModalOpen}
@@ -215,6 +209,6 @@ export function ProducaoLeite() {
         onClose={() => setAnimalModalOpen(false)}
         emptyMessage="Nenhum gado de leite ativo cadastrado."
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }

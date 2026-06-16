@@ -6,7 +6,9 @@
   ActivityIndicator,
   Modal,
   Image,
+  RefreshControl,
 } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import { calcAge, formatFullDate, formatMonth, formatShortDate } from '@/utils/formatters'
 import { pickImage, appendImageToFormData } from '../../../../utils/pickImage'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
@@ -50,6 +52,7 @@ export function DetalhesAnimal() {
   const [abateConfirmed, setAbateConfirmed] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const queryClient = useQueryClient();
+  const { refreshing, onRefresh } = useRefresh();
 
   async function handleChangeImage() {
     const uri = await pickImage();
@@ -133,7 +136,7 @@ export function DetalhesAnimal() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}>
         <ScreenHeader />
 
         <TouchableOpacity

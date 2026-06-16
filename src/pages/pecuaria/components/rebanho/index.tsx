@@ -1,7 +1,6 @@
 ﻿import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
@@ -40,66 +39,63 @@ export function Rebanho() {
   }
 
   return (
-    <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <Text style={styles.sectionLabel}>PECUÁRIA / REBANHO</Text>
+    <View style={styles.scroll}>
+      <Text style={styles.sectionLabel}>PECUÁRIA / REBANHO</Text>
 
-        <View style={styles.summaryRow}>
-          <View style={styles.summaryCard}>
-            <Text style={styles.summaryLabel}>TOTAL ANIMAIS</Text>
-            <View style={styles.summaryValueRow}>
-              <Text style={styles.summaryValue}>{totalAnimais}</Text>
-              <Text style={styles.summaryUnit}>un</Text>
-            </View>
-          </View>
-          <View style={styles.summaryCard}>
-            <Text style={styles.summaryLabel}>ATIVOS</Text>
-            <View style={styles.summaryValueRow}>
-              <Text style={[styles.summaryValue, styles.summaryValueGreen]}>{totalAtivos}</Text>
-              <Text style={[styles.summaryUnit, styles.summaryUnitGreen]}>atv</Text>
-            </View>
+      <View style={styles.summaryRow}>
+        <View style={styles.summaryCard}>
+          <Text style={styles.summaryLabel}>TOTAL ANIMAIS</Text>
+          <View style={styles.summaryValueRow}>
+            <Text style={styles.summaryValue}>{totalAnimais}</Text>
+            <Text style={styles.summaryUnit}>un</Text>
           </View>
         </View>
-
-        <View style={styles.listSection}>
-          <View style={styles.listSectionHeader}>
-            <Text style={styles.sectionTitle}>Lista de Animais</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('ListaAnimais')}>
-              <Text style={styles.verTodosLink}>Ver Todos →</Text>
-            </TouchableOpacity>
+        <View style={styles.summaryCard}>
+          <Text style={styles.summaryLabel}>ATIVOS</Text>
+          <View style={styles.summaryValueRow}>
+            <Text style={[styles.summaryValue, styles.summaryValueGreen]}>{totalAtivos}</Text>
+            <Text style={[styles.summaryUnit, styles.summaryUnitGreen]}>atv</Text>
           </View>
+        </View>
+      </View>
 
-          {activeAnimals.length === 0 ? (
-            <View style={styles.emptyState}>
-              <PecuariaIcon width={40} height={40} color="#C0C9BE" />
-              <Text style={styles.emptyText}>Nenhum animal cadastrado.</Text>
-            </View>
-          ) : (
-            activeAnimals.slice(0, 3).map((animal) => <AnimalCard key={animal.id} animal={animal} />)
-          )}
+      <View style={styles.listSection}>
+        <View style={styles.listSectionHeader}>
+          <Text style={styles.sectionTitle}>Lista de Animais</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('ListaAnimais')}>
+            <Text style={styles.verTodosLink}>Ver Todos →</Text>
+          </TouchableOpacity>
         </View>
 
-        <View style={styles.listSection}>
-          <View style={styles.listSectionHeader}>
-            <Text style={styles.sectionTitle}>Histórico de Abates</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('HistoricoAbates')}>
-              <Text style={styles.verTodosLink}>Ver Todos →</Text>
-            </TouchableOpacity>
+        {activeAnimals.length === 0 ? (
+          <View style={styles.emptyState}>
+            <PecuariaIcon width={40} height={40} color="#C0C9BE" />
+            <Text style={styles.emptyText}>Nenhum animal cadastrado.</Text>
           </View>
+        ) : (
+          activeAnimals.slice(0, 3).map((animal) => <AnimalCard key={animal.id} animal={animal} />)
+        )}
+      </View>
 
-          {slaughteredAnimals.length === 0 ? (
-            <View style={styles.emptyState}>
-              <PecuariaIcon width={40} height={40} color="#C0C9BE" />
-              <Text style={styles.emptyText}>Nenhum abate registrado.</Text>
-            </View>
-          ) : (
-            slaughteredAnimals.slice(0, 3).map((animal) => (
-              <AnimalCard key={animal.id} animal={animal} slaughtered />
-            ))
-          )}
+      <View style={styles.listSection}>
+        <View style={styles.listSectionHeader}>
+          <Text style={styles.sectionTitle}>Histórico de Abates</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('HistoricoAbates')}>
+            <Text style={styles.verTodosLink}>Ver Todos →</Text>
+          </TouchableOpacity>
         </View>
-      </ScrollView>
 
+        {slaughteredAnimals.length === 0 ? (
+          <View style={styles.emptyState}>
+            <PecuariaIcon width={40} height={40} color="#C0C9BE" />
+            <Text style={styles.emptyText}>Nenhum abate registrado.</Text>
+          </View>
+        ) : (
+          slaughteredAnimals.slice(0, 3).map((animal) => (
+            <AnimalCard key={animal.id} animal={animal} slaughtered />
+          ))
+        )}
+      </View>
     </View>
   );
 }

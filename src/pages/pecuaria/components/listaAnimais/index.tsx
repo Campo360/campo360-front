@@ -1,4 +1,5 @@
-﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+﻿import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
 import { useState, useMemo } from 'react'
@@ -20,6 +21,7 @@ import PecuariaIcon from '@icons/nav-pecuaria.svg'
 export function ListaAnimais() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { data: animals = [], isLoading, isError } = useAnimais();
+  const { refreshing, onRefresh } = useRefresh();
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<Category>('all');
@@ -47,6 +49,7 @@ export function ListaAnimais() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
       >
         <ScreenHeader />
 

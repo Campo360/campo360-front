@@ -3,6 +3,7 @@ import {
   Text,
   ScrollView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native'
 import { getAlert, weatherCircleBg, weatherIconColor } from '@/utils/general'
 import { useContext, useState, useCallback } from 'react'
@@ -15,6 +16,7 @@ import { BrandHeader } from '../../components/brandHeader'
 import { PageHeader } from '../../components/pageHeader'
 import { readPref } from '@/hooks/usePreferences'
 import { StatusBar } from 'expo-status-bar'
+import { useRefresh } from '@/hooks/useRefresh'
 import { useClima } from './hooks/useClima'
 import { styles } from './styles'
 import NavPartyCloudyDayIcon from '@icons/nav-party-cloudy-day.svg'
@@ -41,6 +43,7 @@ function WeatherIcon({ code, size = 24, color }: WeatherIconProps) {
 export function Clima() {
   const { auth } = useContext(AuthContext);
   const { data, isLoading, isError } = useClima();
+  const { refreshing, onRefresh } = useRefresh();
   const [showAlert, setShowAlert] = useState(true);
 
   useFocusEffect(useCallback(() => {
@@ -55,7 +58,7 @@ export function Clima() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <StatusBar style="dark" />
       <BrandHeader />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}>
         <PageHeader
           title="Clima e Alertas"
           subtitle="Condições climáticas em tempo real para sua fazenda."

@@ -1,4 +1,5 @@
-import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { View, Text, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native'
+import { useRefresh } from '@/hooks/useRefresh'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { filterByPeriodProducao } from '@/utils/general'
 import { RootStackParamList } from '@/components/tabBar/types/tabBarTypes'
@@ -19,6 +20,7 @@ import PecEggIcon from '@icons/pec-egg.svg'
 export function HistoricoProducaoOvos() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { data: producoes = [], isLoading, isError } = useAllEggProducoes();
+  const { refreshing, onRefresh } = useRefresh();
   const [search, setSearch] = useState('');
   const [period, setPeriod] = useState<PeriodFilter>('all');
 
@@ -37,6 +39,7 @@ export function HistoricoProducaoOvos() {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1E5631']} tintColor="#1E5631" />}
       >
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>

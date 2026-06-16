@@ -1,22 +1,25 @@
 import type { AuthContextType, AuthData, AuthProviderProps, AuthToken, AuthUser } from './types'
 import { createContext, useState, useEffect } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import Toast from 'react-native-toast-message'
-import api from '../../services/api'
+import api, { setApiToken } from '../../services/api' // ← importa setApiToken
 
 export const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 
-export function AuthProvider({
-  children
-}: AuthProviderProps) {
+export function AuthProvider({ children }: AuthProviderProps) {
   const [auth, setAuth] = useState<AuthData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Aquece a stack de rede fazendo uma requisição leve
+    fetch(`${process.env.EXPO_PUBLIC_API_BASE_URL}/health`)
+      .catch(() => { }); // ignora erro, só aquece
+
     async function loadAuth() {
       const saved = await AsyncStorage.getItem('@auth');
       if (saved) {
-        setAuth(JSON.parse(saved));
+        const parsed: AuthData = JSON.parse(saved);
+        setAuth(parsed);
+        setApiToken(parsed.token.token);
       }
       setLoading(false);
     }
@@ -26,21 +29,15 @@ export function AuthProvider({
   async function login(token: AuthToken, user: AuthUser): Promise<void> {
     const fullData: AuthData = { token, user };
     setAuth(fullData);
+    setApiToken(token.token);
     await AsyncStorage.setItem('@auth', JSON.stringify(fullData));
   }
 
   async function logout(): Promise<void> {
-    try {
-      await api.post('/logout');
-    } catch (error: any) {
-      Toast.show({
-        type: 'error',
-        text1: 'Erro ao sair',
-        text2: error?.response?.data?.message || 'Não foi possível encerrar a sessão no servidor.',
-      });
-    }
     setAuth(null);
+    setApiToken(null); // ← limpa memória no logout
     await AsyncStorage.removeItem('@auth');
+    api.post('/logout').catch(() => { });
   }
 
   async function updateUser(fields: Partial<AuthUser>): Promise<void> {
